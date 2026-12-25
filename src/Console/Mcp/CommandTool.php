@@ -17,11 +17,22 @@ use Symfony\Component\Console\Input\ArrayInput;
 
 /**
  * A tool that runs a command of Nexus as a person would, with `--format=json`, and gives its
- * report as the result, so a coding agent is told exactly what the command tells, and what a
- * command refuses a tool refuses with the same words.
+ * report as the result, so a coding agent is told exactly what the command tells. What a
+ * command refuses a tool refuses for the same reason, in the words an agent knows: its tools
+ * and their arguments, which take the place of the options of the command line.
  */
 final readonly class CommandTool implements Tool
 {
+    /**
+     * What the errors of the commands call an option, and what an agent has in its place.
+     */
+    private const array WORDS = [
+        '`graph --find`' => 'nexus_graph_find',
+        '--find' => 'nexus_graph_find',
+        'The --kind option' => 'The argument "kind"',
+        'with --coverage, for example --coverage=build/coverage-xml' => 'in "coverage", for example "build/coverage-xml"',
+    ];
+
     /**
      * @param Command $command the command the tool runs
      * @param Closure(Arguments): array<string, mixed> $input turns the arguments of a call
@@ -72,12 +83,12 @@ final readonly class CommandTool implements Tool
 
     /**
      * Why the command printed no report: the error it wrote, on one line, without the frame a
-     * terminal shows it in.
+     * terminal shows it in and in the words of the tools.
      */
     private function failure(string $errors): string
     {
         $reason = trim((string) preg_replace('/\s+/', ' ', str_replace('[ERROR]', '', $errors)));
 
-        return $reason === '' ? "The command {$this->command->getName()} printed no report." : $reason;
+        return $reason === '' ? "The command {$this->command->getName()} printed no report." : strtr($reason, self::WORDS);
     }
 }

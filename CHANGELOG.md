@@ -6,6 +6,11 @@ All notable changes to Nexus for Laravel are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The errors `nexus mcp` gives a coding agent name its tools and arguments, such as
+  `nexus_graph_find`, where they named options of the command line, such as `--find`.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

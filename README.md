@@ -1439,8 +1439,9 @@ words:
 | `nexus_rules` | | The routes that break a rule of the project: the JSON of [`rules`](#rules). |
 
 A tool that cannot use its arguments, and a command that fails, give a result marked as an
-error with the reason, which the agent reads and corrects; a tool the server does not have
-is an error of the protocol. Every tool analyses the project as it is at the call, so the
+error with the reason, which names tools and arguments rather than options of the command
+line, so the agent reads and corrects it; a tool the server does not have is an error of the
+protocol. Every tool analyses the project as it is at the call, so the
 answer follows the edits of the agent. `--php` and `--static` apply to the tools that may
 run project code, `nexus_impact` and the two of the graph, which list routes through the
 project's `artisan`: start the server with `--static` for code you do not trust; `nexus_rules`

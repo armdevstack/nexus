@@ -106,12 +106,13 @@ it('gives the JSON report of the command each tool runs', function (): void {
 it('gives a failed result with what the command or the tool refuses', function (string $tool, array $arguments, string $reason): void {
     expect(mcpResponses(runMcp([mcpCall(1, $tool, $arguments)]))[0]['result'])->toBe(['content' => [['type' => 'text', 'text' => $reason]], 'isError' => true]);
 })->with([
-    'a node the graph does not have' => ['nexus_graph_node', ['node' => 'invoices'], 'The graph has no node invoices. Search for one with --find.'],
+    'a node the graph does not have' => ['nexus_graph_node', ['node' => 'invoices'], 'The graph has no node invoices. Search for one with nexus_graph_find.'],
     'no node' => ['nexus_graph_node', [], 'The argument "node" is required.'],
-    'a kind there is none of' => ['nexus_graph_find', ['kind' => 'view'], 'The --kind option must be one of route, action, job, listener, model, resource, table, column, dropped_column, migration.'],
+    'a kind there is none of' => ['nexus_graph_find', ['kind' => 'view'], 'The argument "kind" must be one of route, action, job, listener, model, resource, table, column, dropped_column, migration.'],
     'neither a change nor a base' => ['nexus_impact', [], 'Give "changes", what is about to change, or "base", the revision the changes made are measured from; one of the two.'],
     'both a change and a base' => ['nexus_impact', ['changes' => ['posts'], 'base' => 'main'], 'Give "changes", what is about to change, or "base", the revision the changes made are measured from; one of the two.'],
-    'a change that names nothing' => ['nexus_impact', ['changes' => ['App\Models\Invoice']], 'Nexus read no class, method or node App\Models\Invoice in the project. Name a method as Class::method, a class by its full name, or a node of the graph, which `graph --find` lists.'],
+    'a change that names nothing' => ['nexus_impact', ['changes' => ['App\Models\Invoice']], 'Nexus read no class, method or node App\Models\Invoice in the project. Name a method as Class::method, a class by its full name, or a node of the graph, which nexus_graph_find lists.'],
+    'a coverage report without its directory' => ['nexus_impact', ['base' => 'main', 'coverage' => ''], 'Name the directory of the coverage report in "coverage", for example "build/coverage-xml".'],
     'an argument a tool does not have' => ['nexus_check', ['fix' => true], 'The tool takes no argument "fix"; it takes none.'],
     'no base to compare the contract with' => ['nexus_contract_changes', [], 'The argument "base" is required.'],
     'a project that sets no rules' => ['nexus_rules', [], 'The project sets no rules: give them under "rules" in nexus.json at its root.'],

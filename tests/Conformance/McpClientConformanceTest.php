@@ -58,6 +58,6 @@ it('serves the official MCP client: the handshake, a ping, the tools and their c
         ->and(json_decode($report['calls'][0]['content'][0]['text'], true, flags: JSON_THROW_ON_ERROR))->toBe($report['calls'][0]['structuredContent'])
         ->and($report['calls'][1]['structuredContent']['base'])->toBeNull()
         ->and(array_column($report['calls'][1]['structuredContent']['affected'], 'id'))->toContain('model:App\Models\Post')
-        ->and($report['calls'][2])->toBe(['content' => [['type' => 'text', 'text' => 'The graph has no node invoices. Search for one with --find.']], 'isError' => true])
+        ->and($report['calls'][2])->toBe(['content' => [['type' => 'text', 'text' => 'The graph has no node invoices. Search for one with nexus_graph_find.']], 'isError' => true])
         ->and($report['calls'][3])->toBe(['thrown' => ['code' => -32602, 'message' => 'MCP error -32602: Unknown tool: nexus_missing']]);
 });
