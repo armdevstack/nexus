@@ -1,0 +1,279 @@
+<?xml version="1.0"?>
+<phpunit xmlns="https://schema.phpunit.de/coverage/1.0">
+  <file name="2024_01_10_000000_create_posts_table.php" path="/database/migrations" hash="54ede4a28aa7be1b58d1d78fac8043532770a1eb">
+    <totals>
+      <lines total="27" comments="0" code="27" executable="13" executed="9" percent="69.23"/>
+      <methods count="0" tested="0" percent="0"/>
+      <functions count="0" tested="0" percent="0"/>
+      <classes count="0" tested="0" percent="0"/>
+      <traits count="0" tested="0" percent="0"/>
+    </totals>
+    <coverage>
+      <line nr="11">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="12">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="13">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="14">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="15">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="16">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="17">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="18">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+      <line nr="19">
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" count="1"/>
+        <covered by="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" count="1"/>
+        <covered by="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" count="1"/>
+      </line>
+    </coverage>
+    <source xmlns="https://schema.phpunit.de/coverage/1.0">
+      <line no="1">
+        <token name="T_OPEN_TAG">&lt;?php</token>
+      </line>
+      <line no="2"/>
+      <line no="3">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">Illuminate\Database\Migrations\Migration</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="4">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">Illuminate\Database\Schema\Blueprint</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="5">
+        <token name="T_USE">use</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NAME_QUALIFIED">Illuminate\Support\Facades\Schema</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="6"/>
+      <line no="7">
+        <token name="T_RETURN">return</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_NEW">new</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_CLASS">class</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_EXTENDS">extends</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">Migration</token>
+      </line>
+      <line no="8">
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="9">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">up</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">void</token>
+      </line>
+      <line no="10">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="11">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_STRING">Schema</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">create</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'posts'</token>
+        <token name="T_COMMA">,</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_STRING">Blueprint</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="12">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">id</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="13">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">foreignId</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'user_id'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">constrained</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">cascadeOnDelete</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="14">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">string</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'title'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="15">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">text</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'body'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="16">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">string</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'status'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">default</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'draft'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="17">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">timestamps</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="18">
+        <token name="T_WHITESPACE">            </token>
+        <token name="T_VARIABLE">$table</token>
+        <token name="T_OBJECT_OPERATOR">-&gt;</token>
+        <token name="T_STRING">softDeletes</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="19">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_CLOSE_CURLY">}</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="20">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="21"/>
+      <line no="22">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_PUBLIC">public</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_FUNCTION">function</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">down</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_COLON">:</token>
+        <token name="T_WHITESPACE"> </token>
+        <token name="T_STRING">void</token>
+      </line>
+      <line no="23">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_OPEN_CURLY">{</token>
+      </line>
+      <line no="24">
+        <token name="T_WHITESPACE">        </token>
+        <token name="T_STRING">Schema</token>
+        <token name="T_DOUBLE_COLON">::</token>
+        <token name="T_STRING">dropIfExists</token>
+        <token name="T_OPEN_BRACKET">(</token>
+        <token name="T_CONSTANT_ENCAPSED_STRING">'posts'</token>
+        <token name="T_CLOSE_BRACKET">)</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="25">
+        <token name="T_WHITESPACE">    </token>
+        <token name="T_CLOSE_CURLY">}</token>
+      </line>
+      <line no="26">
+        <token name="T_CLOSE_CURLY">}</token>
+        <token name="T_SEMICOLON">;</token>
+      </line>
+      <line no="27"/>
+    </source>
+  </file>
+</phpunit>

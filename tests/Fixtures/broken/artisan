@@ -1,0 +1,5 @@
+#!/usr/bin/env php
+<?php
+
+fwrite(STDERR, "\n   Illuminate\\Database\\QueryException \n\n  SQLSTATE[HY000] [2002] Connection refused\n");
+exit(1);

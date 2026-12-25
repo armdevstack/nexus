@@ -1,0 +1,107 @@
+name: Nexus for Laravel
+description: Show the routes, actions, models and tables a pull request can affect, and the tests to run, in a comment and the job summary.
+branding:
+    icon: git-pull-request
+    color: purple
+
+inputs:
+    path:
+        description: The Laravel project, relative to the repository root.
+        default: .
+    base:
+        description: The revision the changes are measured from. Default, in a pull request, its base branch on origin.
+        default: ''
+    coverage:
+        description: A coverage report of the tests, written with phpunit --coverage-xml, to list the tests to run. Default, .nexus/coverage when nexus coverage wrote it.
+        default: ''
+    static:
+        description: Set to true to read the source only and never run project code. Routes are then not collected.
+        default: 'false'
+    php:
+        description: The PHP binary that runs Nexus and the project's artisan.
+        default: php
+    jit:
+        description: Set to false to run Nexus without PHP's JIT compiler. Otherwise Nexus restarts PHP with OPcache and its JIT on, where this PHP can, which makes a run on a large project about two fifths faster.
+        default: 'true'
+    comment:
+        description: Set to false to write the job summary only. Otherwise the report is posted as a pull request comment and updated on every push, which needs the pull-requests write permission.
+        default: 'true'
+    token:
+        description: The token that posts the comment.
+        default: ${{ github.token }}
+
+outputs:
+    report:
+        description: The path of the Markdown report.
+        value: ${{ steps.impact.outputs.report }}
+
+runs:
+    using: composite
+    steps:
+        # Inputs reach the scripts as environment variables, never as text inside them, so a
+        # branch name cannot inject a command.
+        - name: Install Nexus for Laravel
+          shell: bash
+          working-directory: ${{ github.action_path }}
+          run: composer install --no-dev --no-interaction --no-progress --quiet
+
+        - name: Measure the impact
+          id: impact
+          shell: bash
+          env:
+              NEXUS_PATH: ${{ inputs.path }}
+              NEXUS_BASE: ${{ inputs.base }}
+              NEXUS_COVERAGE: ${{ inputs.coverage }}
+              NEXUS_STATIC: ${{ inputs.static }}
+              NEXUS_PHP: ${{ inputs.php }}
+              NEXUS_JIT: ${{ inputs.jit == 'true' && '1' || '0' }}
+              PULL_REQUEST_BASE: ${{ github.base_ref }}
+          run: |
+              base="$NEXUS_BASE"
+              if [ -z "$base" ] && [ -n "$PULL_REQUEST_BASE" ]; then
+                  base="origin/$PULL_REQUEST_BASE"
+              fi
+              if [ -z "$base" ]; then
+                  echo "::error::Name the revision to measure the changes from with the base input; only a pull request has one by default."
+                  exit 1
+              fi
+              arguments=(impact "$NEXUS_PATH" "--base=$base" --format=markdown "--php=$NEXUS_PHP")
+              if [ -n "$NEXUS_COVERAGE" ]; then
+                  arguments+=("--coverage=$NEXUS_COVERAGE")
+              fi
+              if [ "$NEXUS_STATIC" = 'true' ]; then
+                  arguments+=(--static)
+              fi
+              report="$RUNNER_TEMP/nexus-impact.md"
+              "$NEXUS_PHP" "$GITHUB_ACTION_PATH/bin/nexus" "${arguments[@]}" > "$report"
+              cat "$report" >> "$GITHUB_STEP_SUMMARY"
+              echo "report=$report" >> "$GITHUB_OUTPUT"
+
+        - name: Comment on the pull request
+          if: inputs.comment == 'true' && github.event.pull_request.number
+          shell: bash
+          env:
+              GH_TOKEN: ${{ inputs.token }}
+              REPORT: ${{ steps.impact.outputs.report }}
+              PULL_REQUEST: ${{ github.event.pull_request.number }}
+              REPOSITORY: ${{ github.repository }}
+          run: |
+              marker='<!-- nexus:impact -->'
+              # A comment holds at most 65,536 characters; a longer report is cut at a line.
+              body="$marker"$'\n'"$(awk -v limit=60000 '{ size += length($0) + 1; if (size > limit) { print "\nThe report is longer than a comment can hold; the job summary has all of it."; exit } print }' "$REPORT")"
+              # Only a comment the token itself posted is updated: anyone can write the marker.
+              # The token of a workflow cannot read its user; its comments are github-actions[bot]'s.
+              author=$(gh api user --jq .login 2> /dev/null) || author=''
+              if ! [[ "$author" =~ ^[A-Za-z0-9-]+(\[bot\])?$ ]]; then
+                  author='github-actions[bot]'
+              fi
+              existing=$(gh api --paginate "repos/$REPOSITORY/issues/$PULL_REQUEST/comments" --jq ".[] | select(.user.login == \"$author\" and (.body | startswith(\"$marker\"))) | .id") || existing=''
+              existing="${existing%%$'\n'*}"
+              if [ -n "$existing" ]; then
+                  posted=$(gh api --method PATCH "repos/$REPOSITORY/issues/comments/$existing" -f body="$body" --jq .html_url) || posted=''
+              else
+                  posted=$(gh api --method POST "repos/$REPOSITORY/issues/$PULL_REQUEST/comments" -f body="$body" --jq .html_url) || posted=''
+              fi
+              if [ -z "$posted" ]; then
+                  echo "::warning::The report could not be posted as a comment: the token needs the pull-requests write permission, which a pull request from a fork does not get. The job summary has it."
+              fi

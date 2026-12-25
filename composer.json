@@ -1,0 +1,91 @@
+{
+    "name": "armdevstack/nexus",
+    "description": "Impact analysis, test selection, contract checks and API contracts for Laravel applications, read from their source.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "static analysis",
+        "impact analysis",
+        "code graph",
+        "testing",
+        "openapi",
+        "typescript",
+        "mcp"
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-ctype": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "doctrine/inflector": "^2.0",
+        "nikic/php-parser": "^5.4",
+        "phpstan/phpdoc-parser": "^2.6",
+        "symfony/console": "^7.4 || ^8.0",
+        "symfony/finder": "^7.4 || ^8.0",
+        "symfony/process": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "illuminate/database": "^13.45",
+        "illuminate/http": "^13.45",
+        "laravel/pint": "^1.30",
+        "league/flysystem": "^3.25",
+        "league/uri": "^7.10",
+        "opis/json-schema": "^2.6",
+        "pestphp/pest": "^5.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-strict-rules": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nexus\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nexus\\Benchmark\\": "benchmark/src/",
+            "Nexus\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/nexus"
+    ],
+    "scripts": {
+        "format": "pint",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "test": "pest",
+        "backtest": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php benchmark/backtest"
+        ],
+        "test-backtest": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php benchmark/test-backtest"
+        ],
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "format": "Format the code with Pint",
+        "lint": "Check formatting without changing files",
+        "analyse": "Run PHPStan at level max",
+        "test": "Run the Pest test suite",
+        "check": "Run every quality gate: lint, analyse, test"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.1"
+        },
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

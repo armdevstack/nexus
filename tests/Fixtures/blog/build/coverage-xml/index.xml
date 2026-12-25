@@ -1,0 +1,229 @@
+<?xml version="1.0"?>
+<phpunit xmlns="https://schema.phpunit.de/coverage/1.0">
+  <project source="/home/runner/work/blog/blog">
+    <tests>
+      <test name="P\Tests\Feature\PostTest::__pest_evaluable_it_lists_the_newest_posts_first" size="unknown" status="unknown" time="0.000000"/>
+      <test name="P\Tests\Feature\PostTest::__pest_evaluable_it_shows_a_post_with_its_comments" size="unknown" status="unknown" time="0.000000"/>
+      <test name="Tests\Unit\PostPublisherTest::test_it_files_a_new_post_in_the_inbox" size="unknown" status="unknown" time="0.000000"/>
+      <test name="Tests\Unit\CommentTest::test_it_shortens_the_body" size="unknown" status="unknown" time="0.000000"/>
+      <test name="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#draft" size="unknown" status="unknown" time="0.000000"/>
+      <test name="Tests\Unit\PostPublisherTest::test_it_keeps_the_status#published" size="unknown" status="unknown" time="0.000000"/>
+    </tests>
+    <directory name="/">
+      <totals>
+        <lines total="221" comments="0" code="221" executable="38" executed="29" percent="76.31"/>
+        <methods count="13" tested="11" percent="84.61"/>
+        <functions count="0" tested="0" percent="0"/>
+        <classes count="7" tested="6" percent="85.71"/>
+        <traits count="0" tested="0" percent="0"/>
+      </totals>
+      <directory name="app">
+        <totals>
+          <lines total="186" comments="0" code="186" executable="23" executed="18" percent="78.26"/>
+          <methods count="13" tested="11" percent="84.61"/>
+          <functions count="0" tested="0" percent="0"/>
+          <classes count="7" tested="6" percent="85.71"/>
+          <traits count="0" tested="0" percent="0"/>
+        </totals>
+        <directory name="Http">
+          <totals>
+            <lines total="45" comments="0" code="45" executable="12" executed="7" percent="58.33"/>
+            <methods count="5" tested="3" percent="60.00"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="1" tested="0" percent="0.00"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <directory name="Controllers">
+            <totals>
+              <lines total="45" comments="0" code="45" executable="12" executed="7" percent="58.33"/>
+              <methods count="5" tested="3" percent="60.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="0" percent="0.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+            <file name="PostController.php" href="app/Http/Controllers/PostController.php.xml" hash="713bf88b13ccbeeb0067fa87630b01324fc672f3">
+              <totals>
+                <lines total="45" comments="0" code="45" executable="12" executed="7" percent="58.33"/>
+                <methods count="5" tested="3" percent="60.00"/>
+                <functions count="0" tested="0" percent="0"/>
+                <classes count="1" tested="0" percent="0.00"/>
+                <traits count="0" tested="0" percent="0"/>
+              </totals>
+            </file>
+          </directory>
+        </directory>
+        <directory name="Models">
+          <totals>
+            <lines total="62" comments="0" code="62" executable="2" executed="2" percent="100.00"/>
+            <methods count="2" tested="2" percent="100.00"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="2" tested="2" percent="100.00"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <file name="AuditLog.php" href="app/Models/AuditLog.php.xml" hash="f6eca997876582ca365f8cfbd76fce3a1858859d">
+            <totals>
+              <lines total="10" comments="0" code="10" executable="0" executed="0" percent="0"/>
+              <methods count="0" tested="0" percent="0"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="0" tested="0" percent="0"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+          <file name="BaseModel.php" href="app/Models/BaseModel.php.xml" hash="30491d78059e3b2d0f0e89e27fe775ed5c5b7afa">
+            <totals>
+              <lines total="11" comments="0" code="11" executable="0" executed="0" percent="0"/>
+              <methods count="0" tested="0" percent="0"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="0" tested="0" percent="0"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+          <file name="Comment.php" href="app/Models/Comment.php.xml" hash="c417617e1c63d75d9777a8413f75422fc1cc0d6b">
+            <totals>
+              <lines total="12" comments="0" code="12" executable="1" executed="1" percent="100.00"/>
+              <methods count="1" tested="1" percent="100.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="1" percent="100.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+          <file name="Post.php" href="app/Models/Post.php.xml" hash="ac5454065b4f78258ed1578df314a0d03abafb4a">
+            <totals>
+              <lines total="19" comments="0" code="19" executable="1" executed="1" percent="100.00"/>
+              <methods count="1" tested="1" percent="100.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="1" percent="100.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+          <file name="Tag.php" href="app/Models/Tag.php.xml" hash="c291e6d801f6bd43b66e9b8bad47e0d38853648d">
+            <totals>
+              <lines total="10" comments="0" code="10" executable="0" executed="0" percent="0"/>
+              <methods count="0" tested="0" percent="0"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="0" tested="0" percent="0"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+        </directory>
+        <directory name="Observers">
+          <totals>
+            <lines total="15" comments="0" code="15" executable="1" executed="1" percent="100.00"/>
+            <methods count="1" tested="1" percent="100.00"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="1" tested="1" percent="100.00"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <file name="PostObserver.php" href="app/Observers/PostObserver.php.xml" hash="d5dcc32a6a3e79379e95d716397c628ea41aaea4">
+            <totals>
+              <lines total="15" comments="0" code="15" executable="1" executed="1" percent="100.00"/>
+              <methods count="1" tested="1" percent="100.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="1" percent="100.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+        </directory>
+        <directory name="Providers">
+          <totals>
+            <lines total="16" comments="0" code="16" executable="1" executed="1" percent="100.00"/>
+            <methods count="1" tested="1" percent="100.00"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="1" tested="1" percent="100.00"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <file name="AppServiceProvider.php" href="app/Providers/AppServiceProvider.php.xml" hash="6d9b1fcd2b677ea7d56600a19af4a5654ecad531">
+            <totals>
+              <lines total="16" comments="0" code="16" executable="1" executed="1" percent="100.00"/>
+              <methods count="1" tested="1" percent="100.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="1" percent="100.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+        </directory>
+        <directory name="Repositories">
+          <totals>
+            <lines total="22" comments="0" code="22" executable="2" executed="2" percent="100.00"/>
+            <methods count="2" tested="2" percent="100.00"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="1" tested="1" percent="100.00"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <file name="EloquentTagRepository.php" href="app/Repositories/EloquentTagRepository.php.xml" hash="0dd5410f9e43bbcae46ea3124ab11c984dda34a5">
+            <totals>
+              <lines total="22" comments="0" code="22" executable="2" executed="2" percent="100.00"/>
+              <methods count="2" tested="2" percent="100.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="1" percent="100.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+        </directory>
+        <directory name="Services">
+          <totals>
+            <lines total="26" comments="0" code="26" executable="5" executed="5" percent="100.00"/>
+            <methods count="2" tested="2" percent="100.00"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="1" tested="1" percent="100.00"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <file name="PostPublisher.php" href="app/Services/PostPublisher.php.xml" hash="ea1a808ee697e3716eee16dd8e7afeec46a666c4">
+            <totals>
+              <lines total="26" comments="0" code="26" executable="5" executed="5" percent="100.00"/>
+              <methods count="2" tested="2" percent="100.00"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="1" tested="1" percent="100.00"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+        </directory>
+      </directory>
+      <directory name="database">
+        <totals>
+          <lines total="27" comments="0" code="27" executable="13" executed="9" percent="69.23"/>
+          <methods count="0" tested="0" percent="0"/>
+          <functions count="0" tested="0" percent="0"/>
+          <classes count="0" tested="0" percent="0"/>
+          <traits count="0" tested="0" percent="0"/>
+        </totals>
+        <directory name="migrations">
+          <totals>
+            <lines total="27" comments="0" code="27" executable="13" executed="9" percent="69.23"/>
+            <methods count="0" tested="0" percent="0"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="0" tested="0" percent="0"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+          <file name="2024_01_10_000000_create_posts_table.php" href="database/migrations/2024_01_10_000000_create_posts_table.php.xml" hash="54ede4a28aa7be1b58d1d78fac8043532770a1eb">
+            <totals>
+              <lines total="27" comments="0" code="27" executable="13" executed="9" percent="69.23"/>
+              <methods count="0" tested="0" percent="0"/>
+              <functions count="0" tested="0" percent="0"/>
+              <classes count="0" tested="0" percent="0"/>
+              <traits count="0" tested="0" percent="0"/>
+            </totals>
+          </file>
+        </directory>
+      </directory>
+      <directory name="routes">
+        <totals>
+          <lines total="8" comments="0" code="8" executable="2" executed="2" percent="100.00"/>
+          <methods count="0" tested="0" percent="0"/>
+          <functions count="0" tested="0" percent="0"/>
+          <classes count="0" tested="0" percent="0"/>
+          <traits count="0" tested="0" percent="0"/>
+        </totals>
+        <file name="web.php" href="routes/web.php.xml" hash="b7dbfd1e81f9667f954553f8d442d976ffee8bbf">
+          <totals>
+            <lines total="8" comments="0" code="8" executable="2" executed="2" percent="100.00"/>
+            <methods count="0" tested="0" percent="0"/>
+            <functions count="0" tested="0" percent="0"/>
+            <classes count="0" tested="0" percent="0"/>
+            <traits count="0" tested="0" percent="0"/>
+          </totals>
+        </file>
+      </directory>
+    </directory>
+  </project>
+</phpunit>

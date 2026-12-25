@@ -1,0 +1,14 @@
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    level: max
+    phpVersion:
+        min: 80400
+        max: 80699
+    checkMissingOverrideMethodAttribute: true
+    paths:
+        - src
+        - bin/nexus
+        - benchmark/src
+        - benchmark/backtest

@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (($argv[1] ?? null) === 'route:list') {
+    echo "Deprecated: Foo::bar(): Argument #1 (\$items) of type array[] printed while booting\n";
+    echo file_get_contents(__DIR__ . '/storage/routes.json');
+    echo "\nWarning: Undefined array key [locale]\n";
+    exit(0);
+}
+
+fwrite(STDERR, "Command \"{$argv[1]}\" is not defined.\n");
+exit(1);

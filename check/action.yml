@@ -1,0 +1,42 @@
+name: Nexus for Laravel check
+description: Check that the models and API resources of a Laravel project agree with the database schema its migrations build, each finding on its line of the pull request.
+branding:
+    icon: check-circle
+    color: purple
+
+inputs:
+    path:
+        description: The Laravel project, relative to the repository root. Its nexus.json and baseline apply.
+        default: .
+    php:
+        description: The PHP binary that runs Nexus. The check reads the source only and never runs project code.
+        default: php
+    jit:
+        description: Set to false to run Nexus without PHP's JIT compiler. Otherwise Nexus restarts PHP with OPcache and its JIT on, where this PHP can, which makes a run on a large project about two fifths faster.
+        default: 'true'
+
+runs:
+    using: composite
+    steps:
+        # Inputs reach the scripts as environment variables, never as text inside them, so a
+        # path cannot inject a command.
+        - name: Install Nexus for Laravel
+          shell: bash
+          working-directory: ${{ github.action_path }}/..
+          run: composer install --no-dev --no-interaction --no-progress --quiet
+
+        - name: Check the project
+          shell: bash
+          env:
+              NEXUS_PATH: ${{ inputs.path }}
+              NEXUS_PHP: ${{ inputs.php }}
+              NEXUS_JIT: ${{ inputs.jit == 'true' && '1' || '0' }}
+          run: |
+              output="$RUNNER_TEMP/nexus-check.txt"
+              status=0
+              "$NEXUS_PHP" "$GITHUB_ACTION_PATH/../bin/nexus" check "$NEXUS_PATH" --format=github | tee "$output" || status=$?
+              # The last line of a report is its summary, which holds no project text, only counts.
+              if [ -s "$output" ]; then
+                  printf '### Nexus for Laravel check\n\n%s\n' "$(tail -n 1 "$output")" >> "$GITHUB_STEP_SUMMARY"
+              fi
+              exit "$status"

@@ -1,0 +1,6 @@
+{
+    "packages": [
+        {"name": "laravel/framework", "version": "v12.8.1"},
+        {"name": "laravel/sanctum", "version": "v4.1.0"}
+    ]
+}

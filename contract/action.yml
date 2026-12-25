@@ -1,0 +1,52 @@
+name: Nexus for Laravel contract changes
+description: List the changes to the JSON the API resources of a Laravel project give since the base of a pull request, each on its line, and fail on one that breaks a client.
+branding:
+    icon: git-pull-request
+    color: purple
+
+inputs:
+    path:
+        description: The Laravel project, relative to the repository root.
+        default: .
+    base:
+        description: The branch, tag or commit to compare the contract with. Empty takes the branch a pull request targets, as origin/<branch>; the checkout must then hold its history (fetch-depth 0).
+        default: ''
+    php:
+        description: The PHP binary that runs Nexus. It reads the source only and never runs project code.
+        default: php
+    jit:
+        description: Set to false to run Nexus without PHP's JIT compiler. Otherwise Nexus restarts PHP with OPcache and its JIT on, where this PHP can, which makes a run on a large project about two fifths faster.
+        default: 'true'
+
+runs:
+    using: composite
+    steps:
+        # Inputs reach the scripts as environment variables, never as text inside them, so a
+        # path or a revision cannot inject a command.
+        - name: Install Nexus for Laravel
+          shell: bash
+          working-directory: ${{ github.action_path }}/..
+          run: composer install --no-dev --no-interaction --no-progress --quiet
+
+        - name: Compare the contract with the base
+          shell: bash
+          env:
+              NEXUS_PATH: ${{ inputs.path }}
+              NEXUS_BASE: ${{ inputs.base }}
+              NEXUS_PHP: ${{ inputs.php }}
+              NEXUS_JIT: ${{ inputs.jit == 'true' && '1' || '0' }}
+          run: |
+              base="${NEXUS_BASE:-${GITHUB_BASE_REF:+origin/$GITHUB_BASE_REF}}"
+              if [ -z "$base" ]; then
+                  echo '::error title=Nexus for Laravel contract changes::Name the revision to compare the contract with in the base input: this run is not one of a pull request.'
+                  exit 1
+              fi
+              output="$RUNNER_TEMP/nexus-contract-changes.txt"
+              status=0
+              "$NEXUS_PHP" "$GITHUB_ACTION_PATH/../bin/nexus" contract:changes "$NEXUS_PATH" --base="$base" --format=github | tee "$output" || status=$?
+              # The last line of a report is its summary: counts, and the base the workflow
+              # names, on one line.
+              if [ -s "$output" ]; then
+                  printf '### Nexus for Laravel contract changes\n\n%s\n' "$(tail -n 1 "$output")" >> "$GITHUB_STEP_SUMMARY"
+              fi
+              exit "$status"

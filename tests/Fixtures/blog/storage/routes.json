@@ -1,0 +1,11 @@
+[
+    {"domain": null, "method": "GET|HEAD", "uri": "/", "name": "home", "action": "App\\Http\\Controllers\\HomeController", "middleware": ["web"]},
+    {"domain": null, "method": "GET|HEAD", "uri": "posts", "name": "posts.index", "action": "App\\Http\\Controllers\\PostController@index", "middleware": ["web"]},
+    {"domain": null, "method": "POST", "uri": "posts", "name": "posts.store", "action": "App\\Http\\Controllers\\PostController@store", "middleware": ["web", "auth"]},
+    {"domain": null, "method": "GET|HEAD", "uri": "posts/{post}", "name": "posts.show", "action": "App\\Http\\Controllers\\PostController@show", "middleware": ["web"]},
+    {"domain": null, "method": "GET|HEAD", "uri": "archived-posts", "name": "archived-posts.index", "action": "App\\Http\\Controllers\\ArchivedPostController@index", "middleware": ["web"]},
+    {"domain": "admin.blog.test", "method": "GET|HEAD", "uri": "posts", "name": "admin.posts.index", "action": "App\\Http\\Controllers\\PostController@index", "middleware": ["web", "auth"]},
+    {"domain": null, "method": "GET|HEAD", "uri": "up", "name": null, "action": "Closure", "middleware": []},
+    {"domain": null, "method": "GET|HEAD", "uri": "sanctum/csrf-cookie", "name": "sanctum.csrf-cookie", "action": "Laravel\\Sanctum\\Http\\Controllers\\CsrfCookieController@show", "middleware": ["web"]},
+    {"domain": null, "method": "GET|HEAD"}
+]

@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Nexus\Benchmark\BenchmarkApplication;
+use Nexus\Console\JitRestart;
+use Nexus\Console\MemoryLimit;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+// The backtest measures Nexus as bin/nexus runs it: with the JIT when NEXUS_JIT asks for it,
+// in the memory bin/nexus gives a run.
+new JitRestart()->restart($argv);
+new MemoryLimit()->raise();
+
+exit(new BenchmarkApplication()->run());

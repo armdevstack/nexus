@@ -1,0 +1,178 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    quality:
+        name: Lint and analyse
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+            - run: composer install --no-interaction --no-progress
+            - run: composer lint
+            - run: composer analyse
+
+    tests:
+        name: Tests on PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.4', '8.5', '8.6']
+        # A database of each driver, from which a conformance test reads columns back.
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+                    MYSQL_DATABASE: nexus
+                ports: ['3306:3306']
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -u root"
+                    --health-interval=5s --health-timeout=5s --health-retries=30
+            mariadb:
+                image: mariadb:11
+                env:
+                    MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+                    MARIADB_DATABASE: nexus
+                ports: ['3307:3306']
+                options: >-
+                    --health-cmd="healthcheck.sh --connect --innodb_initialized"
+                    --health-interval=5s --health-timeout=5s --health-retries=30
+            postgres:
+                image: postgres:17
+                env:
+                    POSTGRES_PASSWORD: nexus
+                    POSTGRES_DB: nexus
+                ports: ['5432:5432']
+                options: >-
+                    --health-cmd="pg_isready -U postgres"
+                    --health-interval=5s --health-timeout=5s --health-retries=30
+        env:
+            NEXUS_TEST_MYSQL_URL: mysql://root@127.0.0.1:3306/nexus
+            NEXUS_TEST_MARIADB_URL: mariadb://root@127.0.0.1:3307/nexus
+            NEXUS_TEST_PGSQL_URL: pgsql://postgres:nexus@127.0.0.1:5432/nexus
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: pdo_sqlite, pdo_mysql, pdo_pgsql
+                  # PCOV lets the test of nexus coverage run a real PHPUnit; 8.6 is still in development.
+                  coverage: ${{ matrix.php == '8.6' && 'none' || 'pcov' }}
+            - run: composer install --no-interaction --no-progress
+            # TypeScript, whose compiler a conformance test checks the TypeScript contract with.
+            - run: npm install --prefix "$RUNNER_TEMP/typescript" --ignore-scripts --no-audit --no-fund typescript@6
+            # The official MCP SDK, whose client a conformance test connects to nexus mcp.
+            - run: npm install --prefix "$RUNNER_TEMP/mcp" --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1
+            - run: composer test
+              env:
+                  NEXUS_TEST_TSC: ${{ runner.temp }}/typescript/node_modules/.bin/tsc
+                  NEXUS_TEST_MCP_SDK: ${{ runner.temp }}/mcp/node_modules
+
+    action:
+        name: Pull request report
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+            # The action of this repository, run on the blog fixture, whose artisan lists its routes.
+            - id: nexus
+              uses: ./
+              with:
+                  path: tests/Fixtures/blog
+                  base: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD~1' }}
+                  comment: 'false'
+            - name: Check the report
+              env:
+                  REPORT: ${{ steps.nexus.outputs.report }}
+              run: |
+                  grep -q '^### Nexus for Laravel: impact of the changes since' "$REPORT"
+
+    check-action:
+        name: Contract check report
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+            # Settings Nexus cannot use must fail the check. Findings would fail it too, but as
+            # error annotations on the fixture in every pull request of this repository.
+            - name: Break the settings of the library fixture
+              run: |
+                  echo '{"check": {"skip-checks": ["no-such-check"]}}' > tests/Fixtures/library/nexus.json
+            - id: broken
+              uses: ./check
+              continue-on-error: true
+              with:
+                  path: tests/Fixtures/library
+            - name: Fail unless the broken settings failed the check
+              if: steps.broken.outcome != 'failure'
+              run: exit 1
+            # With its findings accepted in a baseline, the fixture passes.
+            - name: Accept the findings of the library fixture
+              run: |
+                  rm tests/Fixtures/library/nexus.json
+                  php bin/nexus check tests/Fixtures/library --generate-baseline
+            - uses: ./check
+              with:
+                  path: tests/Fixtures/library
+
+    contract-action:
+        name: Contract changes report
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+            # On a pull request the action compares with the branch it targets, its default; a
+            # push has no such branch, so it compares with HEAD itself.
+            - if: github.event_name == 'pull_request'
+              uses: ./contract
+              with:
+                  path: tests/Fixtures/library
+            - if: github.event_name != 'pull_request'
+              uses: ./contract
+              with:
+                  path: tests/Fixtures/library
+                  base: HEAD
+            # A base the contract cannot be read at must fail the action. A change that breaks a
+            # client would fail it too, but as an error annotation in every run of this repository.
+            - id: broken
+              uses: ./contract
+              continue-on-error: true
+              with:
+                  path: tests/Fixtures/library
+                  base: no-such-revision
+            - name: Fail unless the missing base failed the action
+              if: steps.broken.outcome != 'failure'
+              run: exit 1

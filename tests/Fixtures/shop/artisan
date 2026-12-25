@@ -1,0 +1,5 @@
+#!/usr/bin/env php
+<?php
+
+fwrite(STDERR, "The shop fixture is read statically; its artisan does not run.\n");
+exit(1);
