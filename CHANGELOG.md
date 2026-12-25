@@ -12,6 +12,8 @@ All notable changes to Nexus for Laravel are recorded here. The format follows
   `contract` were left out of the archive GitHub downloads, so a workflow that used one
   failed with `Can't find 'action.yml'`. The archive holds `composer.lock` too, so an action
   installs the versions Nexus is tested with.
+- Errors and warnings show `<` as it is, where they put a backslash before it, as in the
+  advice of `nexus coverage` to name the code to cover in a `<source>` element.
 
 ## [0.1.1] - 2026-12-26
 

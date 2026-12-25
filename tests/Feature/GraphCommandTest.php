@@ -106,6 +106,7 @@ it('fails on a name of no node, of any kind or of the kind asked for', function 
         ->and(flatten($tester->getErrorOutput()))->toContain($error);
 })->with([
     'no node' => [['--node' => 'invoices'], '[ERROR] The graph has no node invoices. Search for one with --find.'],
+    'a name with console markup, shown as it is' => [['--node' => '<error>posts</error>'], '[ERROR] The graph has no node <error>posts</error>. Search for one with --find.'],
     'a node of another kind' => [['--node' => 'posts', '--kind' => 'model'], '[ERROR] The graph has no node posts. Search for one with --find.'],
 ]);
 

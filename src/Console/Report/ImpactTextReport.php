@@ -94,7 +94,7 @@ final readonly class ImpactTextReport implements ImpactReport
         );
 
         foreach ($warnings as $warning) {
-            $io->warning(TerminalText::escape("{$warning->source}: {$warning->message}"));
+            $io->warning(TerminalText::visible("{$warning->source}: {$warning->message}"));
         }
 
         if ($result->analysis->graph->countNodes(NodeKind::Route) === 0) {

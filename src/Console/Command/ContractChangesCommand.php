@@ -85,7 +85,7 @@ final class ContractChangesCommand extends Command
         try {
             $project = $this->loader->load(ProjectOptions::path($input));
         } catch (InvalidProject $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }
@@ -95,7 +95,7 @@ final class ContractChangesCommand extends Command
         try {
             $comparison = $this->revision->with($project, $base, fn(string $root, string $commit): ContractComparison => $this->compare($analysis, $root, $base, $commit));
         } catch (GitFailed|DirectoryFailed|InvalidProject $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape("The contract at {$base} cannot be read: {$exception->getMessage()}"));
+            $io->getErrorStyle()->error(TerminalText::visible("The contract at {$base} cannot be read: {$exception->getMessage()}"));
 
             return self::FAILURE;
         }

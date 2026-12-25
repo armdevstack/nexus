@@ -51,7 +51,7 @@ final readonly class RulesTextReport implements RulesReport
         }
 
         foreach ($result->notes as $note) {
-            $io->note(TerminalText::escape($note));
+            $io->note(TerminalText::visible($note));
         }
 
         $result->violations === [] ? $io->success($this->wording->summary($result)) : $io->error($this->wording->summary($result));

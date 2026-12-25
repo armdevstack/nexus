@@ -101,7 +101,7 @@ final class ImpactCommand extends Command
                 ? $this->impact->of($analysis, $this->named->of($analysis, $named), $coverage)
                 : $this->impact->analyze($analysis, $base, $coverage);
         } catch (InvalidProject|ChangesUnavailable|UnreadableCoverage $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }

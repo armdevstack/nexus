@@ -58,7 +58,7 @@ final readonly class TextReport implements Report
 
         $this->renderDiagnostics($result->diagnostics, $io);
 
-        $io->success(sprintf('Index written to %s in %.2f s.', TerminalText::escape($indexPath), $result->durationSeconds));
+        $io->success(sprintf('Index written to %s in %.2f s.', TerminalText::visible($indexPath), $result->durationSeconds));
     }
 
     /**

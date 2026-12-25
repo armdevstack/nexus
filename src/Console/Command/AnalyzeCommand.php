@@ -76,7 +76,7 @@ final class AnalyzeCommand extends Command
             $result = ProjectOptions::analyzer($input, $this->analyzer)->analyze($project);
             $this->index->write($result->graph, $indexPath, $this->metadata($project));
         } catch (InvalidProject|IndexFailed $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }

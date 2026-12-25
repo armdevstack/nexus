@@ -70,7 +70,7 @@ final readonly class CheckTextReport implements CheckReport
         );
 
         foreach ($warnings as $warning) {
-            $io->warning(TerminalText::line("{$warning->source}: {$warning->message}"));
+            $io->warning(TerminalText::visibleLine("{$warning->source}: {$warning->message}"));
         }
     }
 

@@ -91,7 +91,7 @@ final class CheckCommand extends Command
             $project = $this->loader->load(ProjectOptions::path($input));
             $settings = $this->settings->read($project, $this->checker->names());
         } catch (InvalidProject|InvalidSettings $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }
@@ -111,7 +111,7 @@ final class CheckCommand extends Command
 
             $result = $this->withBaseline($result, $file, $option !== null || $settings->baseline !== null, $settings->failOnResolved);
         } catch (BaselineFailed $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }
@@ -134,7 +134,7 @@ final class CheckCommand extends Command
     {
         $this->baselines->write($file, Baseline::of($result->findings));
         $count = count($result->findings);
-        $io->success(TerminalText::line(sprintf(
+        $io->success(TerminalText::visibleLine(sprintf(
             'Wrote %s to %s: check reports only the findings it does not hold.',
             $count === 1 ? '1 finding' : "{$count} findings",
             $name,

@@ -131,7 +131,7 @@ final class BacktestCommand extends Command implements SignalableCommandInterfac
             }
         } catch (BacktestFailed $failure) {
             $errors->writeln('');
-            $errors->error(TerminalText::escape($failure->getMessage()));
+            $errors->error(TerminalText::visible($failure->getMessage()));
 
             return self::FAILURE;
         }

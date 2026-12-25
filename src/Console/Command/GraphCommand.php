@@ -78,7 +78,7 @@ final class GraphCommand extends Command
         try {
             $project = ProjectOptions::project($input, $this->loader);
         } catch (InvalidProject $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }
@@ -131,7 +131,7 @@ final class GraphCommand extends Command
         $named = $this->search->named($graph, $question['node'], $question['kind']);
 
         if (count($named) !== 1) {
-            $io->getErrorStyle()->error(TerminalText::escape($this->unclear($question['node'], $named)));
+            $io->getErrorStyle()->error(TerminalText::visible($this->unclear($question['node'], $named)));
 
             return self::FAILURE;
         }

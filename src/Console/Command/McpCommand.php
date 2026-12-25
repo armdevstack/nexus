@@ -66,7 +66,7 @@ final class McpCommand extends Command
         try {
             $project = ProjectOptions::project($input, $this->loader);
         } catch (InvalidProject $exception) {
-            new SymfonyStyle($input, $output)->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            new SymfonyStyle($input, $output)->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }

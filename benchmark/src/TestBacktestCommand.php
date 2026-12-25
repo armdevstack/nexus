@@ -148,7 +148,7 @@ final class TestBacktestCommand extends Command implements SignalableCommandInte
             }
         } catch (BacktestFailed|InvalidProject|TestRunFailed|DirectoryFailed $failure) {
             $errors->writeln('');
-            $errors->error(TerminalText::escape($failure->getMessage()));
+            $errors->error(TerminalText::visible($failure->getMessage()));
 
             return self::FAILURE;
         }

@@ -73,7 +73,7 @@ final class CoverageCommand extends Command
             $io->newLine();
             $recorded = $this->record($project, $runner, $driver, $output);
         } catch (InvalidProject|TestRunFailed|DirectoryFailed|CoverageNotRecorded $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }

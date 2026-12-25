@@ -79,7 +79,7 @@ final class RulesCommand extends Command
             $project = ProjectOptions::project($input, $this->loader);
             $rules = $this->rules->read($project);
         } catch (InvalidProject|InvalidSettings $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }
@@ -93,7 +93,7 @@ final class RulesCommand extends Command
         $analysis = $this->analyzer->analyze($project);
 
         if ($analysis->graph->countNodes(NodeKind::Route) === 0) {
-            $io->getErrorStyle()->error(TerminalText::escape(implode(' ', [
+            $io->getErrorStyle()->error(TerminalText::visible(implode(' ', [
                 'No route was collected, so there is nothing to hold the rules against.',
                 ...AnalysisWarnings::lines($analysis->diagnostics),
             ])));

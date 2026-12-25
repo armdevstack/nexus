@@ -43,19 +43,28 @@ final class TerminalText
      */
     public static function line(string $text): string
     {
-        return OutputFormatter::escape(str_replace("\n", "\u{2424}", self::visible($text)));
+        return OutputFormatter::escape(self::visibleLine($text));
     }
 
     /**
      * The text with invalid UTF-8 and bidirectional controls replaced, Windows line endings
      * made line feeds and every other control character shown as a visible symbol, for output
-     * that is not the console's, such as Markdown.
+     * that is not the console's, such as Markdown, and for the blocks of SymfonyStyle, such as
+     * an error, which escape console markup themselves.
      */
     public static function visible(string $text): string
     {
         $text = str_replace("\r\n", "\n", mb_scrub($text, 'UTF-8'));
 
         return strtr($text, self::visibleControls());
+    }
+
+    /**
+     * The text as {@see self::visible()} makes it, on one line, as {@see self::line()} does.
+     */
+    public static function visibleLine(string $text): string
+    {
+        return str_replace("\n", "\u{2424}", self::visible($text));
     }
 
     /**

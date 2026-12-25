@@ -68,7 +68,7 @@ final class ContractCommand extends Command
         try {
             $project = $this->loader->load(ProjectOptions::path($input));
         } catch (InvalidProject $exception) {
-            $io->getErrorStyle()->error(TerminalText::escape($exception->getMessage()));
+            $io->getErrorStyle()->error(TerminalText::visible($exception->getMessage()));
 
             return self::FAILURE;
         }
