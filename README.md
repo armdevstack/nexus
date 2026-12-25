@@ -10,7 +10,7 @@ migrations that shaped them. Every fact in the graph points back to the file and
 came from and says how sure Nexus is about it. The graph is stored in a local SQLite index
 that other commands, CI jobs and AI coding agents can query.
 
-> **Status: early (0.1.0).** `analyze`, `impact`, the selection of tests from a coverage
+> **Status: early (0.1.1).** `analyze`, `impact`, the selection of tests from a coverage
 > report, the pull request comment, the contract checks and the API contract with its
 > breaking changes work today; options and output may still change between minor versions.
 > What comes next is in the [Roadmap](#roadmap).
@@ -424,7 +424,7 @@ jobs:
               with:
                   php-version: '8.4'
             - run: composer install --no-interaction --no-progress
-            - uses: armdevstack/nexus@v0.1.0
+            - uses: armdevstack/nexus@v0.1.1
 ```
 
 | Input | Default | Meaning |
@@ -870,7 +870,7 @@ jobs:
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: '8.4'
-            - uses: armdevstack/nexus/check@v0.1.0
+            - uses: armdevstack/nexus/check@v0.1.1
 ```
 
 | Input | Default | Meaning |
@@ -917,7 +917,7 @@ report says why under the resource, with the line to look at:
 $ bin/nexus contract tests/Fixtures/library
 
 
-Nexus for Laravel 0.1.0
+Nexus for Laravel 0.1.1
 ===========================
 
  --------- -----------------------------------------------
@@ -1056,7 +1056,7 @@ against the document with a JSON Schema 2020-12 validator. An excerpt:
     "info": {
         "title": "library API resources",
         "version": "unversioned",
-        "description": "The JSON the API resources of the project give, read from its source by Nexus for Laravel 0.1.0."
+        "description": "The JSON the API resources of the project give, read from its source by Nexus for Laravel 0.1.1."
     },
     "components": {
         "schemas": {
@@ -1105,7 +1105,7 @@ standard error. A conformance test compiles the JSON real resources give against
 with `tsc --strict`, TypeScript 5 and 6 alike:
 
 ```ts
-// The JSON the API resources of library give, read from its source by Nexus for Laravel 0.1.0.
+// The JSON the API resources of library give, read from its source by Nexus for Laravel 0.1.1.
 // Run `nexus contract --format=typescript` again rather than edit this file.
 
 /**
@@ -1146,7 +1146,7 @@ fixture no longer gives `website`, gives `id` only under `when()`, and gives a n
 $ bin/nexus contract:changes --base=main
 
 
-Nexus for Laravel 0.1.0
+Nexus for Laravel 0.1.1
 ===========================
 
  --------- ------------------------------
@@ -1229,7 +1229,7 @@ jobs:
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: '8.4'
-            - uses: armdevstack/nexus/contract@v0.1.0
+            - uses: armdevstack/nexus/contract@v0.1.1
 ```
 
 | Input | Default | Meaning |
@@ -1261,7 +1261,7 @@ question about it. It takes the same `path`, `--format` (`text` or `json`), `--p
 
 ```
 $ bin/nexus graph tests/Fixtures/blog --node='App\Models\Post'
-Nexus for Laravel 0.1.0
+Nexus for Laravel 0.1.1
 ===========================
 
  ---------- -----------------------
@@ -1466,7 +1466,7 @@ is not a Laravel project.
 ```
 $ bin/nexus analyze tests/Fixtures/blog
 
-Nexus for Laravel 0.1.0
+Nexus for Laravel 0.1.1
 ===========================
 
  --------- --------------------------------------------

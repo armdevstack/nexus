@@ -6,6 +6,8 @@ All notable changes to Nexus for Laravel are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+
 ### Fixed
 
 - The errors `nexus mcp` gives a coding agent name its tools and arguments, such as

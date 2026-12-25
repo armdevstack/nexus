@@ -55,7 +55,7 @@ final class Application extends SymfonyApplication
 {
     public const string NAME = 'Nexus for Laravel';
 
-    public const string VERSION = '0.1.0';
+    public const string VERSION = '0.1.1';
 
     /**
      * Registers the commands with their reports, built from the services given.
