@@ -96,18 +96,23 @@ jobs:
               with:
                   php-version: '8.4'
                   coverage: none
+            - name: Change an action of the blog fixture
+              run: |
+                  sed -i "s/return view('home');/return view('welcome');/" tests/Fixtures/blog/app/Http/Controllers/HomeController.php
+                  ! git diff --quiet
             # The action of this repository, run on the blog fixture, whose artisan lists its routes.
             - id: nexus
               uses: ./
               with:
                   path: tests/Fixtures/blog
-                  base: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD~1' }}
+                  base: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD' }}
                   comment: 'false'
             - name: Check the report
               env:
                   REPORT: ${{ steps.nexus.outputs.report }}
               run: |
                   grep -q '^### Nexus for Laravel: impact of the changes since' "$REPORT"
+                  grep -qF '| `GET /` | certain |' "$REPORT"
 
     check-action:
         name: Contract check report
