@@ -13,6 +13,18 @@
         "typescript",
         "mcp"
     ],
+    "homepage": "https://github.com/armdevstack/nexus",
+    "authors": [
+        {
+            "name": "Narek Vardapetyan",
+            "homepage": "https://github.com/vardapetyan1995developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/armdevstack/nexus/issues",
+        "source": "https://github.com/armdevstack/nexus",
+        "docs": "https://github.com/armdevstack/nexus#readme"
+    },
     "require": {
         "php": "^8.4",
         "ext-ctype": "*",
