@@ -6,6 +6,8 @@ All notable changes to Nexus for Laravel are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-26
+
 ### Fixed
 
 - The GitHub Actions run in other repositories: `armdevstack/nexus`, its `check` and its
